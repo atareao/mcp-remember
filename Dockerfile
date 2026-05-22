@@ -1,35 +1,44 @@
-FROM rust:1.85-slim AS builder
+# ── Etapa 1: Compilación ──────────────────────────────────────────────────────
+FROM docker.io/library/rust:alpine3.23 AS builder
+
+RUN apk add --no-cache --update \
+            build-base \
+            autoconf \
+            gdb \
+            musl-dev \
+            pkgconfig \
+            strace \
+            openssl \
+            openssl-dev \
+            openssl-libs-static
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    pkg-config \
-    libssl-dev \
-    && rm -rf /var/lib/apt/lists/*
+# Cache de dependencias (evita recompilar crates cada vez)
+COPY Cargo.toml .
+# RUN mkdir src && echo "fn main() {}" > src/main.rs && \
+#     cargo build --release && \
+#     rm -rf src
 
-COPY Cargo.toml Cargo.lock ./
-COPY src ./src
-
+# Compilación real
+COPY src/ ./src/
 RUN cargo build --release && \
-    cp target/release/mcp-rememberme /usr/local/bin/mcp-rememberme
+    strip target/release/mcp-remember
 
-FROM debian:bookworm-slim
+# ── Etapa 2: Runtime ──────────────────────────────────────────────────────────
+FROM docker.io/library/alpine:3.23
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apk add --update --no-cache \
     ca-certificates \
-    libssl3 \
-    && rm -rf /var/lib/apt/lists/*
+    curl \
+    openssl \
+    && \
+    adduser -S -u 1000 -D mcp
 
-RUN useradd -m -s /bin/bash app
-USER app
+COPY --from=builder /app/target/release/mcp-remember /usr/local/bin/
 
-ENV REMEMBERME_DB_PATH=/data/rememberme.db
-ENV MCP_TRANSPORT=stdio
+USER mcp
+EXPOSE 3009
 
-RUN mkdir -p /data && chown app:app /data
+CMD ["mcp-remember"]
 
-COPY --from=builder /usr/local/bin/mcp-rememberme /usr/local/bin/mcp-rememberme
-
-VOLUME ["/data"]
-
-ENTRYPOINT ["mcp-rememberme"]
