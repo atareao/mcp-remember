@@ -1,6 +1,6 @@
-use mcp_rememberme::AppState;
-use mcp_rememberme::db;
-use mcp_rememberme::tools;
+use mcp_remember::AppState;
+use mcp_remember::db;
+use mcp_remember::tools;
 
 use async_trait::async_trait;
 use rust_mcp_schema::{
@@ -103,9 +103,9 @@ impl ServerHandler for RememberServerHandler {
 fn build_server_details() -> InitializeResult {
     InitializeResult {
         server_info: Implementation {
-            name: "MCP RememberMe Server".into(),
+            name: "MCP remember Server".into(),
             version: "0.1.0".into(),
-            title: Some("MCP RememberMe Server".into()),
+            title: Some("MCP remember Server".into()),
             description: Some("A simple MCP server for storing things to remember — not a todo list. Use 'remember me that...' to store contextual information.".into()),
             icons: vec![],
             website_url: None,
@@ -133,7 +133,7 @@ async fn main() {
         .init();
 
     let db_path =
-        std::env::var("REMEMBERME_DB_PATH").unwrap_or_else(|_| "rememberme.db".to_string());
+        std::env::var("REMEMBER_DB_PATH").unwrap_or_else(|_| "remember.db".to_string());
 
     let pool = match db::operations::create_pool(&db_path).await {
         Ok(p) => p,
@@ -163,7 +163,7 @@ async fn main() {
 }
 
 async fn run_stdio(state: Arc<Mutex<AppState>>) {
-    tracing::info!("Starting MCP RememberMe server (stdio transport)");
+    tracing::info!("Starting MCP remember server (stdio transport)");
 
     let server_details = build_server_details();
     let transport = match StdioTransport::new(TransportOptions::default()) {
@@ -212,7 +212,7 @@ async fn run_http(state: Arc<Mutex<AppState>>) {
     let host = std::env::var("MCP_HOST").unwrap_or_else(|_| "127.0.0.1".to_string());
 
     tracing::info!(
-        "Starting MCP RememberMe server (HTTP transport) on {}:{}",
+        "Starting MCP remember server (HTTP transport) on {}:{}",
         host,
         port
     );

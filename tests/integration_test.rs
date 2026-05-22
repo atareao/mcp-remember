@@ -1,4 +1,4 @@
-use mcp_rememberme::db::{operations, schema};
+use mcp_remember::db::{operations, schema};
 
 async fn setup() -> sqlx::SqlitePool {
     let pool = sqlx::SqlitePool::connect(":memory:").await.unwrap();

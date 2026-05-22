@@ -1,17 +1,17 @@
-# mcp-rememberme
+# mcp-remember
 
 ## Quick facts
 
 - **Rust 2024 edition**, single binary crate (`src/main.rs`)
 - MCP server for storing things to remember — **NOT a todo list**
-- SQLite via `sqlx`, file-based. Path from `REMEMBERME_DB_PATH` env var (default: `rememberme.db`)
+- SQLite via `sqlx`, file-based. Path from `remember_DB_PATH` env var (default: `remember.db`)
 - Supports **stdio** (default) and **HTTP** transports via `MCP_TRANSPORT` env var
 
 ## Commands
 
 ```bash
-cargo run                    # run (stdio, DB at ./rememberme.db)
-REMEMBERME_DB_PATH=/tmp/test.db cargo run   # custom DB path
+cargo run                    # run (stdio, DB at ./remember.db)
+remember_DB_PATH=/tmp/test.db cargo run   # custom DB path
 MCP_TRANSPORT=http cargo run                # HTTP transport on 127.0.0.1:3009
 MCP_TRANSPORT=http MCP_PORT=8080 MCP_HOST=0.0.0.0 cargo run  # custom HTTP bind
 RUST_LOG=debug cargo run     # enable debug tracing
@@ -66,4 +66,4 @@ Single binary, single crate with lib + bin split. Modules:
 - Schema: `remembers` table with text, tags (JSON array), created_at, deleted_at.
 - Soft delete by default (`delete_remember`), permanent via `purge_remember`.
 - Default HTTP port is **3009** (mcp-todo uses 3003).
-- Env var is `REMEMBERME_DB_PATH`.
+- Env var is `remember_DB_PATH`.

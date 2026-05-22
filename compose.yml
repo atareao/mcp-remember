@@ -1,10 +1,10 @@
 services:
-  mcp-rememberme:
+  mcp-remember:
     build: .
-    container_name: mcp-rememberme
+    container_name: mcp-remember
     restart: unless-stopped
     environment:
-      - REMEMBERME_DB_PATH=/data/rememberme.db
+      - remember_DB_PATH=/data/remember.db
       - MCP_TRANSPORT=stdio
     volumes:
       - ./data:/data

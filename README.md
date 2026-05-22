@@ -1,4 +1,4 @@
-# mcp-rememberme
+# mcp-remember
 
 [![CI](https://github.com/anomalyco/mcp-remember/actions/workflows/ci.yml/badge.svg)](https://github.com/anomalyco/mcp-remember/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -8,7 +8,7 @@ A simple MCP server for storing things to remember — **not a todo list**. Use 
 ## Quick Start
 
 ```bash
-cargo run                    # stdio transport, DB at ./rememberme.db
+cargo run                    # stdio transport, DB at ./remember.db
 RUST_LOG=debug cargo run     # with debug logging
 ```
 
@@ -16,7 +16,7 @@ RUST_LOG=debug cargo run     # with debug logging
 
 | Env Var | Default | Description |
 |---|---|---|
-| `REMEMBERME_DB_PATH` | `rememberme.db` | Path to the SQLite database file |
+| `remember_DB_PATH` | `remember.db` | Path to the SQLite database file |
 | `MCP_TRANSPORT` | `stdio` | Transport: `stdio` or `http` |
 | `MCP_HOST` | `127.0.0.1` | HTTP bind address |
 | `MCP_PORT` | `3009` | HTTP port |
@@ -63,7 +63,7 @@ Add to your MCP client config:
 ```json
 {
   "mcpServers": {
-    "rememberme": {
+    "remember": {
       "command": "cargo",
       "args": ["run", "--manifest-path", "/path/to/mcp-remember/Cargo.toml"]
     }
@@ -76,8 +76,8 @@ Or with a pre-built binary:
 ```json
 {
   "mcpServers": {
-    "rememberme": {
-      "command": "/path/to/mcp-rememberme"
+    "remember": {
+      "command": "/path/to/mcp-remember"
     }
   }
 }
@@ -87,8 +87,8 @@ Or with a pre-built binary:
 
 ```bash
 # Build and run
-docker build -t mcp-rememberme .
-docker run -v $(pwd)/data:/data -e REMEMBERME_DB_PATH=/data/rememberme.db mcp-rememberme
+docker build -t mcp-remember .
+docker run -v $(pwd)/data:/data -e remember_DB_PATH=/data/remember.db mcp-remember
 
 # Or with docker-compose
 docker compose up -d
@@ -105,7 +105,7 @@ cargo audit                  # check for vulnerabilities
 
 ## Differences from mcp-todo
 
-| mcp-rememberme | mcp-todo |
+| mcp-remember | mcp-todo |
 |---|---|
 | Stores contextual information | Manages tasks and todos |
 | "Remember me that I left the car at home" | "Call the dentist on Friday" |
