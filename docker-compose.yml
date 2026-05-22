@@ -1,0 +1,12 @@
+services:
+  mcp-rememberme:
+    build: .
+    container_name: mcp-rememberme
+    restart: unless-stopped
+    environment:
+      - REMEMBERME_DB_PATH=/data/rememberme.db
+      - MCP_TRANSPORT=stdio
+    volumes:
+      - ./data:/data
+    stdin_open: true
+    tty: true

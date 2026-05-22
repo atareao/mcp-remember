@@ -1,0 +1,12 @@
+target/
+.git/
+.gitignore
+.github/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+.env
+.vscode/
+.idea/
+AGENTS.md
